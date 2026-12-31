@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Noir Café &amp; Kitchen | Hauz Khas, New Delhi</title>
+<meta name="description" content="Indian, tandoor and Chinese cooking in Hauz Khas Village, New Delhi. Open daily, 12 noon to 11:30 pm.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050505;--coal:#101010;--gold:#c9a45c;--yellow:#f8ee32;--text:#eeeae2;--mute:#aaa49a;--drawer:#172720;--serif:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--text);font:300 16px/1.75 Jost,system-ui,sans-serif;overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+h1,h2,h3{font-weight:200;line-height:1.2}
+h1{font-size:clamp(2.5rem,9vw,5rem);text-transform:uppercase}
+h2{font-size:clamp(1.8rem,5vw,2.8rem)}
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:18px;padding:calc(14px + env(safe-area-inset-top)) 5vw 14px;background:rgba(0,0,0,.88)}
+.logo{margin-right:auto;font:600 1.55rem/1 var(--serif);letter-spacing:.22em;color:var(--gold)}
+.logo small{display:block;font:300 .55rem/1.8 Jost,sans-serif;letter-spacing:.3em;color:var(--text)}
+.call{display:flex;align-items:center;gap:7px;background:var(--yellow);color:#000;font-weight:500;font-size:.7rem;letter-spacing:.12em;padding:6px 14px;white-space:nowrap}
+.call svg{width:13px;height:13px;fill:#000}
+.burger{width:32px;height:30px}
+.burger i{display:block;height:2px;background:#fff;margin:5px 0}.burger i+i{width:70%}
+nav{position:fixed;inset:0 auto 0 0;width:min(320px,82vw);z-index:40;background:var(--drawer);padding:24px;transform:translateX(-101%);visibility:hidden;transition:.3s}
+nav.open{transform:none;visibility:visible}
+nav button{display:block;margin-left:auto;width:36px;height:36px;border:1px solid var(--gold);border-radius:50%}
+nav .logo{display:block;text-align:center;margin:20px 0 34px}
+nav a{display:block;padding:15px 0;border-top:1px solid #ffffff1c;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase}
+.shade{position:fixed;inset:0;z-index:30;background:#000a;display:none}.shade.open{display:block}
+.hero{position:relative;min-height:78svh;display:grid;place-content:center;text-align:center;padding:110px 20px 60px;isolation:isolate}
+.hero img{position:absolute;inset:0;z-index:-2}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(3,8,6,.72)}
+.hero p{margin-top:14px;letter-spacing:.14em;color:var(--gold)}
+.hero.short{min-height:52svh}
+section{padding:70px 6vw}
+.head{text-align:center;max-width:680px;margin:0 auto 44px}
+.tag{color:var(--yellow);font-size:.72rem;font-weight:400;letter-spacing:.3em;text-transform:uppercase;margin-bottom:12px}
+.tag:before,.tag:after{content:"✦";margin:0 16px;color:var(--gold)}
+.dish{max-width:1040px;margin:0 auto 80px;text-align:center;display:grid;gap:28px;align-items:center}
+.frame{position:relative;aspect-ratio:1;max-width:460px;width:100%;margin:auto;border-radius:20px;overflow:hidden;background:var(--coal)}
+.frame:after{content:"";position:absolute;inset:12px;border:1px solid var(--gold);border-radius:14px;opacity:.7}
+.dish h3{font-size:1.6rem}.dish p{color:var(--mute);max-width:38ch;margin:10px auto 24px}
+.btn{display:inline-block;border:1px solid var(--gold);padding:8px 22px;color:var(--yellow);font-size:.74rem;font-weight:400;letter-spacing:.2em;text-transform:uppercase;transition:.2s}
+.btn:hover{background:var(--gold);color:#000}
+@media(min-width:780px){.dish{grid-template-columns:1fr 1fr;gap:70px}.dish:nth-of-type(even) .frame{order:2}}
+.about{background:var(--coal)}
+.cols{max-width:1040px;margin:auto;display:grid;gap:34px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.cols h3{color:var(--gold);font:600 1.6rem var(--serif);margin-bottom:8px}
+.cols p{color:var(--mute)}
+.gal{max-width:1040px;margin:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.gal button{aspect-ratio:4/5;overflow:hidden}
+@media(min-width:780px){.gal{grid-template-columns:repeat(4,1fr)}}
+dialog{margin:auto;border:1px solid var(--gold);background:#000;width:min(920px,94vw);padding:8px}
+dialog::backdrop{background:#000e}dialog img{max-height:78vh;object-fit:contain}
+dialog button{display:block;margin:6px auto 0;color:var(--yellow);letter-spacing:.2em;font-size:.75rem}
+.jump{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:34px}
+.jump a{border:1px solid #c9a45c66;padding:4px 12px;font-size:.78rem}
+.board{position:relative;max-width:940px;margin:0 auto 26px;border:1px solid #ffffff45;border-radius:8px;padding:28px 16px;overflow:hidden;background:#000}
+.board h3{font:600 1.55rem/1.15 var(--serif);text-transform:uppercase;color:var(--gold);padding-right:112px;min-height:92px;display:flex;align-items:center}
+.plate{position:absolute;top:10px;right:-22px;width:130px;height:130px;border-radius:50%;overflow:hidden}
+.list{columns:2 330px;column-gap:44px;margin-top:24px}
+.group{break-inside:avoid-column}
+.group h4{font:600 1.15rem var(--serif);color:var(--yellow);margin:8px 0 6px;letter-spacing:.06em}
+.list li{display:flex;align-items:baseline;gap:8px;list-style:none;font-size:.9rem;padding:3px 0;break-inside:avoid}
+.list li span:first-child{flex:1}
+.list li span+span{color:var(--gold);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{text-align:center;color:var(--mute);font-size:.82rem}
+.contact{text-align:center}
+address{font-style:normal}
+.social{display:flex;justify-content:center;gap:14px;margin:22px 0}
+.social a{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center}
+.social svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7}
+.map{max-width:940px;margin:26px auto 0;border:1px solid #c9a45c66}
+.map p{background:var(--yellow);color:#000;font-size:.78rem;font-weight:500;padding:5px}
+iframe{display:block;width:100%;height:320px;border:0}
+footer{text-align:center;border-top:1px solid #c9a45c40;padding:44px 20px calc(90px + env(safe-area-inset-bottom));font-size:.88rem;color:var(--mute)}
+footer .logo{display:block;margin:0 0 16px}
+footer nav-x{display:block}
+.float{position:fixed;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:15;display:grid;gap:9px}
+.float>*{width:44px;height:44px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;color:#000;box-shadow:0 2px 10px #0009}
+.float .wa{background:#25d366;color:#fff}
+.float svg{width:24px;height:24px;fill:currentColor}
+[hidden]{display:none!important}
+@media(max-width:360px){.logo{font-size:1.2rem}header{gap:10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#home">NOIR<small>CAFÉ &amp; KITCHEN</small></a>
+  <a class="call" data-call><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.100.4 2.300.6 3.600.6.600 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>CALL NOW</a>
+  <button class="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+<div class="shade"></div>
+<nav aria-label="Main">
+  <button aria-label="Close menu">✕</button>
+  <span class="logo">NOIR<small>CAFÉ &amp; KITCHEN</small></span>
+  <a href="#home">Home</a><a href="#about">About Us</a><a href="#menu">Our Menu</a><a href="#gallery">Gallery</a><a href="#contact">Contact Us</a>
+</nav>
+
+<main>
+<div id="homeView">
+  <div class="hero" id="home">
+    <img data-img="1537047902294-62a40c20a6ae" data-w="1600" alt="Dinner table laid for service">
+    <h1>Noir Café<br>&amp; Kitchen</h1>
+    <p>Hauz Khas Village, New Delhi</p>
+  </div>
+  <section id="highlights">
+    <div class="head"><p class="tag">Fine Dining</p><h2>Menu Highlights</h2></div>
+    <div id="dishes"></div>
+  </section>
+  <section class="about" id="about">
+    <div class="head"><p class="tag">About Us</p><h2>A dark room, a hot tandoor and time to talk</h2>
+    <p>Noir is a neighbourhood café and kitchen in Hauz Khas. Come for chai and a plate of chilli potato in the afternoon, or bring the family for dal, kebabs and breads at night.</p></div>
+    <div class="cols">
+      <div><h3>How we cook</h3><p>Masalas are ground in our kitchen. Dal makhani simmers overnight, paneer is set each morning, and tandoor orders go in only after you place them.</p></div>
+      <div><h3>The room</h3><p>Low amber lamps, dark wood and tables spaced so you can hear each other. Music stays soft through dinner.</p></div>
+      <div><h3>Why visit</h3><p>One table can order North Indian, Indo-Chinese and dessert without anyone settling. Portions are made for sharing, with plenty for vegetarians.</p></div>
+    </div>
+  </section>
+  <section id="gallery">
+    <div class="head"><p class="tag">Gallery</p><h2>Inside Noir</h2></div>
+    <div class="gal" id="gal"></div>
+  </section>
+</div>
+
+<div id="menuView" hidden>
+  <div class="hero short">
+    <img data-img="1772730064951-89b427965dbc" data-w="1400" alt="Bowl of chicken tikka masala">
+    <h1>Our Menu</h1>
+    <p>From the tandoor, the wok and the slow pot</p>
+  </div>
+  <section id="menu">
+    <div class="head"><p class="tag">Menu</p><h2>From starters to sips, see what’s cooking at <span style="color:var(--yellow)">Noir</span></h2></div>
+    <div class="jump" id="jump"></div>
+    <div id="boards"></div>
+    <p class="note">Prices are in Indian rupees. GST extra. Please tell us about any allergy before you order.</p>
+  </section>
+</div>
+
+<section class="contact about" id="contact">
+  <div class="head" style="margin-bottom:0"><p class="tag">Visit Us</p><h2>Contact &amp; location</h2>
+    <address><p>14, Lantern Lane, Hauz Khas Village, New Delhi 110016</p>
+    <p>Daily, 12:00 noon to 11:30 pm (last order 11:00 pm)</p>
+    <p><a data-mail></a></p><p>Table bookings: <a data-call data-label></a></p></address>
+    <div class="social">
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></a>
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 21v-8h3l.5-3H14V8c0-1 .5-2 2-2h2V3h-3c-2.500 0-4 1.500-4 4v3H8v3h3v8"/></svg></a>
+      <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></a>
+    </div>
+    <a class="btn" data-directions>Get Directions</a>
+  </div>
+  <div class="map"><p>DEMO LOCATION: fictional restaurant, map shows Hauz Khas Village</p>
+    <iframe title="Demo location map" loading="lazy" src="https://www.google.com/maps?q=Hauz+Khas+Village,+New+Delhi&output=embed"></iframe></div>
+</section>
+</main>
+
+<footer>
+  <a class="logo" href="#home">NOIR<small>CAFÉ &amp; KITCHEN</small></a>
+  <p>Open daily, 12:00 noon to 11:30 pm</p>
+  <p>14, Lantern Lane, Hauz Khas Village, New Delhi 110016</p>
+  <p><a data-call data-label></a> &nbsp; <a data-mail></a></p>
+  <p style="margin:14px 0"><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a> &nbsp; <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a> &nbsp; <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a></p>
+  <p>© <span id="year"></span> Noir Café &amp; Kitchen. All rights reserved.</p>
+</footer>
+
+<div class="float">
+  <a class="wa" data-wa aria-label="WhatsApp us" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.600 15L2 22l5.100-1.300A10 10 0 1012 2zm0 18.200c-1.500 0-3-.4-4.200-1.200l-.3-.2-3 .8.800-2.900-.2-.3A8.200 8.200 0 1112 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.3.200-.5.100-.7-.3-1.400-.7-2-1.300-.5-.5-1-1.100-1.400-1.700-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.200s.9 2.500 1.1 2.700c.1.200 1.900 2.900 4.500 4 1.700.700 2.300.800 3.200.600.500-.1 1.500-.6 1.700-1.200.2-.6.200-1.1.2-1.200l-.6-.3z"/></svg></a>
+  <a data-directions aria-label="Directions"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.500a2.500 2.500 0 110-5 2.500 2.500 0 010 5z"/></svg></a>
+  <button id="top" aria-label="Scroll to top"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7-1.600 1.600L12 11.200l-5.400 5.400z"/></svg></button>
+</div>
+<dialog id="box"><img alt=""><form method="dialog"><button>CLOSE</button></form></dialog>
+
+<script>
+// Edit business details here
+const SITE = {
+  phone: "+91 11 0000 4821",        // demo number
+  whatsapp: "910000048210",         // demo number
+  email: "hello@noircafe.example",  // demo address
+  place: "Hauz Khas Village, New Delhi"
+};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const src = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=70`;
+
+// [anchor, name, photo, description]
+[
+ ["appetizers","Appetizers","1555939594-58d7cb561ad1","Smoky, charred skewers to put in the middle of the table while you decide."],
+ ["starters","Starters","1601050690597-df0568f70950","Crisp samosas, chaat and fried favourites, served hot with our chutneys."],
+ ["mains","Main Course","1585937421612-70a008356fbe","Gravies cooked slowly, made to be mopped up with a buttered naan."],
+ ["chinese","Chinese","1585032226651-759b368d7246","Delhi-style Indo-Chinese with high heat, garlic and a proper wok toss."],
+ ["indian","Indian Cuisine","1589302168068-964664d93dc0","Dum biryani sealed in the pot and opened when it reaches you."],
+ ["desserts","Desserts","1760263217152-009971f0bccc","Jalebi, gulab jamun and kulfi for those who saved room."],
+ ["drinks","Beverages","1643040829015-757fb316bade","Fresh coolers, lassi, filter coffee and masala chai."]
+].forEach(([a,n,p,d]) => $("#dishes").insertAdjacentHTML("beforeend",
+  `<article class="dish"><div class="frame"><img src="${src(p,900)}" alt="${n}" loading="lazy"></div><div><h3>${n}</h3><p>${d}</p><a class="btn" href="#menu-${a}">View Menu</a></div></article>`));
+
+// [anchor, title, photo, {group: "Dish price; ..."}]
+const MENU = [
+ ["appetizers","Tandoor Appetizers","1555939594-58d7cb561ad1",{
+  Vegetarian:"Paneer Tikka 395;Achari Paneer Tikka 405;Malai Soya Chaap 345;Tandoori Mushroom 365;Hara Bhara Kebab 325;Dahi ke Kebab 345;Veg Seekh Kebab 335;Tandoori Malai Broccoli 385",
+  "Non-vegetarian":"Tandoori Chicken (half) 425;Chicken Tikka 465;Murgh Malai Tikka 485;Chicken Seekh Kebab 445;Mutton Seekh Kebab 575;Amritsari Fish Tikka 545;Tandoori Prawns 695;Noir Kebab Platter 1145"}],
+ ["starters","Starters & Soups","1601050690597-df0568f70950",{
+  "Small plates":"Punjabi Samosa (2 pcs) 145;Dahi Puri 195;Papdi Chaat 215;Palak Patta Chaat 265;Peri Peri Fries 225;Cheese Corn Balls 295;Amritsari Fish Fry 495",
+  Soups:"Tomato Dhaniya Shorba 195;Sweet Corn Veg 185;Hot and Sour Veg 185;Manchow Chicken 225;Murgh Yakhni Shorba 235"}],
+ ["mains","Main Course","1772730064951-89b427965dbc",{
+  Vegetarian:"Dal Makhani 345;Yellow Dal Tadka 285;Paneer Butter Masala 425;Kadhai Paneer 415;Palak Paneer 405;Malai Kofta 425;Pindi Chole 325;Subz Miloni 355",
+  "Non-vegetarian":"Butter Chicken 545;Chicken Tikka Masala 525;Kadhai Chicken 515;Mutton Rogan Josh 645;Railway Mutton Curry 625;Goan Fish Curry 575;Egg Masala 325",
+  Breads:"Tandoori Roti 45;Butter Naan 85;Garlic Naan 105;Laccha Paratha 90;Amritsari Kulcha 135"}],
+ ["indian","Biryani & Rice","1589302168068-964664d93dc0",{
+  Biryani:"Subz Dum Biryani 375;Paneer Tikka Biryani 415;Chicken Dum Biryani 495;Mutton Dum Biryani 615",
+  "Rice & sides":"Steamed Basmati 195;Jeera Rice 225;Matar Pulao 265;Burani Raita 145;Laccha Onion Salad 95"}],
+ ["chinese","Chinese","1496116218417-1a781b1c416c",{
+  "Starters":"Honey Chilli Potato 295;Crispy Corn Salt and Pepper 305;Chilli Paneer Dry 395;Veg Spring Rolls 285;Chilli Chicken Dry 455;Drums of Heaven 465",
+  "Momos (8 pcs)":"Steamed Veg 245;Paneer Schezwan 285;Steamed Chicken 295;Fried Chicken 325",
+  "Noodles & rice":"Veg Hakka Noodles 285;Chicken Hakka Noodles 345;Chilli Garlic Noodles 305;Veg Fried Rice 285;Schezwan Chicken Fried Rice 365",
+  Gravies:"Veg Manchurian 345;Paneer in Black Bean Sauce 395;Kung Pao Chicken 465;Chicken in Hot Garlic Sauce 455"}],
+ ["desserts","Desserts","1760263217152-009971f0bccc",{
+  Indian:"Gulab Jamun (2 pcs) 165;Kesar Jalebi with Rabri 225;Rasmalai 195;Pista Kulfi 185;Gajar Halwa (winter) 215",
+  "From the café":"Chocolate Walnut Brownie 265;Baked Cheesecake 325;Vanilla Ice Cream 145;Sizzling Brownie 345"}],
+ ["drinks","Beverages","1643040829015-757fb316bade",{
+  Coolers:"Fresh Lime Soda 145;Masala Shikanji 155;Virgin Mojito 225;Watermelon Basil Cooler 245;Kokum Spritz 235;Sweet or Salted Lassi 165;Mango Lassi 195",
+  "Hot & cold":"Masala Chai 95;Adrak Chai 95;South Indian Filter Coffee 145;Cappuccino 195;Cold Coffee 225;Hot Chocolate 235;Mineral Water 60"}]
+];
+MENU.forEach(([a,t,p,groups]) => {
+  $("#jump").insertAdjacentHTML("beforeend", `<a href="#menu-${a}">${t}</a>`);
+  const list = Object.entries(groups).map(([g,items]) => `<div class="group"><h4>${g}</h4><ul>${items.split(";").map(i => {
+    const k = i.lastIndexOf(" ");
+    return `<li><span>${i.slice(0,k)}</span><span>₹${i.slice(k+1)}</span></li>`;
+  }).join("")}</ul></div>`).join("");
+  $("#boards").insertAdjacentHTML("beforeend", `<article class="board" id="menu-${a}"><div class="plate"><img src="${src(p,300)}" alt="" loading="lazy"></div><h3>${t}</h3><div class="list">${list}</div></article>`);
+});
+
+[["1517248135467-4c7edcad34c4","Dining room and bar"],["1729394405518-eaf2a0203aa7","Tables set across the floor"],["1669043962012-a5b8496cd664","Seating for groups"],["1537047902294-62a40c20a6ae","A table ready for dinner"]].forEach(([p,alt]) => {
+  const b = document.createElement("button");
+  b.innerHTML = `<img src="${src(p,600)}" alt="${alt}" loading="lazy">`;
+  b.onclick = () => { const i = $("#box img"); i.src = src(p,1400); i.alt = alt; $("#box").showModal(); };
+  $("#gal").append(b);
+});
+$$("[data-img]").forEach(i => i.src = src(i.dataset.img, i.dataset.w));
+$$("[data-call]").forEach(a => { a.href = "tel:" + SITE.phone.replace(/\s/g,""); if ("label" in a.dataset) a.textContent = SITE.phone; });
+$$("[data-mail]").forEach(a => { a.href = "mailto:" + SITE.email; a.textContent = SITE.email; });
+$$("[data-wa]").forEach(a => a.href = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hello Noir, I would like to book a table.")}`);
+$$("[data-directions]").forEach(a => { a.href = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(SITE.place); a.target = "_blank"; a.rel = "noopener"; });
+$("#year").textContent = new Date().getFullYear();
+
+const nav = $("nav"), shade = $(".shade"), burger = $(".burger");
+const drawer = open => { nav.classList.toggle("open", open); shade.classList.toggle("open", open); burger.setAttribute("aria-expanded", open); };
+burger.onclick = () => drawer(true);
+shade.onclick = $("nav button").onclick = () => drawer(false);
+addEventListener("keydown", e => e.key === "Escape" && drawer(false));
+$("#top").onclick = () => scrollTo({top:0, behavior:"smooth"});
+
+// Home and Menu are separate views; other links scroll to a section
+function route(){
+  const h = location.hash.slice(1) || "home";
+  const menu = h.startsWith("menu");
+  if (h !== "contact") { $("#menuView").hidden = !menu; $("#homeView").hidden = menu; }
+  drawer(false);
+  requestAnimationFrame(() => {
+    if (h === "home" || h === "menu") scrollTo(0,0);
+    else document.getElementById(h)?.scrollIntoView();
+  });
+}
+addEventListener("hashchange", route);
+// Re-tapping the current link should still move there
+$$('a[href^="#"]').forEach(a => a.addEventListener("click", () => a.hash === location.hash && route()));
+route();
+</script>
+</body>
+</html>
